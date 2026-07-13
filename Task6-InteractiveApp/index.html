@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Student Dashboard</title>
+</head>
+<body>
+    
+    <header>
+
+        <h2>Interactive Student Dashboard</h2>
+
+    </header>
+
+    <form id="dashBoardForm">
+
+    <label for="student">Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter student name..." required>
+
+    <label for="course">Course</label>
+    <input type="text" id="courseName" placeholder="Enter course name..." required>
+
+    <label for="grade">Grade</label>
+    <input type="number" id="courseGrade" min="0" max="100" placeholder="Enter course grade..." required>
+
+    <h3>Add Student</h3>
+    <p>-------------------------------------</p>
+
+    <p id="totalStudents">Total Students: 0</p>
+
+    <p id="averageGrade">Average Grade: 0</p>
+
+    <p>--------------------------------------</p>
+
+    <p>Students</p>
+    
+    <p id="studentName">Hardik Marlapudi</p>
+
+    <p>-------------------</p>
+
+    <div id="displayData">
+        Hardik Marlapudi
+        FrontEnd Developer 
+        Grade in the course: 89
+    </div>
+
+    <button type="submit">
+        Submit
+    </button>
+
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
