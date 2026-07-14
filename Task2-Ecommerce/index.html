@@ -10,6 +10,11 @@
     
     <header>
         <h1>ShopEasy</h1>
+
+        <div class="cart">
+            🛒 Cart:
+            <span id="cart-count">0</span>
+        </div>
     </header>
 
     <main class="container">
@@ -28,11 +33,18 @@
             Comfortable running shoes with lightweight cushioning, breathable mesh, and durable rubber soles. Perfect for everyday wear and athletic activities.
         </p>
 
-        <button>Add to Cart</button>
+        <button id="addCartButton">Add to Cart</button>
+
+        <h3 class="cart-heading">Shopping Cart</h3>
+
+        <ul id="cart-items">
+            <li id="cart-product">Your cart is empty.</li>
+        </ul>
 
     </div>
 
 </main>
 
+    <script src="script.js"></script>
 </body>
 </html>

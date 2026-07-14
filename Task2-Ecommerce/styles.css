@@ -11,10 +11,24 @@ body {
 }
 
 header {
+    display: flex;
     background: #222;
     color: white;
+    justify-content: space-between;
+    align-items: center;
     text-align: center;
-    padding: 20px;
+    padding: 20px 40px;
+}
+
+.cart {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#message {
+    margin-top: 16px;
+    color: green;
+    font-weight: bold;
 }
 
 .container {
@@ -65,6 +79,24 @@ button {
     transition: background 0.3s;
 }
 
+.cart-heading {
+    font-size: 20px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+#cart-items {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+#cart-items li {
+    background: #f0f0f0;
+    border-radius: 7px;
+    font-weight: bold;
+    padding: 11px;
+}
+
 button:hover {
     background: rgb(102, 102, 225);
 }
@@ -72,11 +104,11 @@ button:hover {
 @media (max-width: 768px) {
 
     .container {
-        flex-direction: direction;
+        flex-direction: column;
         text-align: center;
     }
 
-    .proudct-image img {
+    .product-image img {
         width: 100%;
         max-width: 350px;
     }
