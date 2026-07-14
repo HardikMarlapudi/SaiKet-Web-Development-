@@ -6,29 +6,36 @@
 
 body {
     display: flex;
-    justify-content: center;
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 35px;
     background: #f4f4f4;
+    padding: 30px 10px;
+    font-family: Arial, Helvetica, sans-serif; 
+    flex-direction: column;
+    align-items: center;
 }
 
 form {
     background: #f4f4f4;
     padding: 25px;
-    width: 650px;
+    width: 100%;
+    max-width: 640px;
     border-radius: 0.5rem;
     border: 0.5px solid;
 }
 
+form h1 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
 header {
-    display: block;
-    top: 40px;
-    position: absolute;
+    margin-bottom: 15px;
+    text-align: center;
 }
 
 header h2 {
-    font-size: 25px;
-    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
 }
 
 label {
@@ -89,6 +96,26 @@ p {
     border: 1px solid;
     border-radius: 1rem;
     min-height: 120px;
+}
+
+.studentRecord {
+    background: white;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .15);
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.studentRecord h3 {
+    margin-bottom: 15px;
+}
+
+.studentRecord button {
+    width: auto;
+    padding: 10px 20px;
+    margin-top: 15px;
+    margin-right: 15px;
 }
 
 #displayData {

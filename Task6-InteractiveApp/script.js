@@ -1,23 +1,19 @@
 const studentInput = document.getElementById("studentName");
 const courseInput = document.getElementById("courseName");
-const gradeInput = document.getElementById("gradeInput");
+const gradeInput = document.getElementById("courseGrade");
 const dashBoardForm = document.getElementById("dashBoardForm");
+const average = document.getElementById("averageGrade");
 
 const forms = [];
 
 dashBoardForm.addEventListener("submit", function (event) {
-
-    if (studentInput.value === "" || courseInput.value === "" || gradeInput.value === "") {
-        alert("Please fill in all fields!!!");
-        return;
-    }
 
     event.preventDefault();
 
     const formInput = {
         studentName: studentInput.value,
         courseName: courseInput.value,
-        grade: gradeInput.value,
+        courseGrade: gradeInput.value,
     }
 
     forms.push(formInput);
@@ -32,18 +28,20 @@ function displayRecord() {
     const displayData = document.getElementById("displayData");
     let totalStudents = 0;
     let averageScore = 0;
-    let studentName = "";
 
     displayData.innerHTML = "";
 
     forms.forEach(function(form, index) {
 
         const studentRecord = document.createElement("div");
+        studentRecord.classList.add("studentRecord");
 
         studentRecord.innerHTML = `
-            <h2>Student Name: ${form.studentName}</h2>
-            <h2>Course: ${form.courseName}</h2>
-            <h2>Current grade in the course: ${form.grade}%</h2>
+            <h3>${form.studentName}</h3>
+
+            <p><strong>Course:</strong> ${form.courseName}</p>
+
+            <p><strong>Grade:</strong> ${form.courseGrade}</p>
 
             <button onclick="editRecord(${index})">Edit</button>
 
@@ -53,23 +51,22 @@ function displayRecord() {
         displayData.appendChild(studentRecord);
 
         totalStudents += 1;
-        averageScore += parseInt(form.grade);
+        averageScore += parseInt(form.courseGrade);
 
-        studentName = form.studentName;
         document.getElementById("totalStudents").innerHTML = `Total Students: ${totalStudents}`;
-        document.getElementById("averageGrade").innerHTML = `Average Grade: ${averageScore}%`;
+        document.getElementById("averageGrade").innerHTML = `Average Grade: ${averageScore / forms.length}%`;
 
+        studentName.index += 1;
         document.getElementById("studentName").innerHTML = `${studentName}`;
     
     });
-
 };
 
 function editRecord(index) {
     const form = forms[index];
     studentInput.value = form.studentName;
     courseInput.value = form.courseName;
-    gradeInput.value = form.grade;
+    gradeInput.value = form.courseGrade;
     forms.splice(index, 1);
     displayRecord();
 };
